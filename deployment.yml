@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: nginx
+
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx:alpine3.20-slim
+          resources:
+            requests:
+              cpu: 70m
+              memory: 40Mi
+            limits:
+              cpu: 100m
+              memory: 90Mi
